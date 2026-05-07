@@ -7,10 +7,12 @@ import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class HelloApplication extends Application {
     public static Stage  stage;
     public static String  loggedmassage;
+    public static ArrayList<User> userList = new ArrayList<>();
 
     @Override
     public void start(Stage stage) throws IOException {

@@ -46,6 +46,11 @@ public class TaskManagerController implements Initializable {
          }
     }
 
+    @FXML
+    public void setLogoutButtonAction() {
+        HelloApplication.changeSecne("login");
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         welcomeText.setText(HelloApplication.loggedmassage);

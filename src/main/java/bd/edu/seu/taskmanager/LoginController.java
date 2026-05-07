@@ -2,6 +2,7 @@ package bd.edu.seu.taskmanager;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
@@ -9,10 +10,10 @@ import javafx.scene.input.MouseEvent;
 public class LoginController {
 
     @FXML
-    private TextField nameTextFeild;
+    public TextField nameTextFeild;
 
     @FXML
-    private PasswordField passwordTextFeild;
+    public PasswordField passwordTextFeild;
 
     @FXML
     void setLoginAction(ActionEvent event) {
@@ -20,14 +21,25 @@ public class LoginController {
          String password = passwordTextFeild.getText();
          HelloApplication.loggedmassage = name ;
 
-         if(name.equals("JIHAD") && password.equals("JIHAD10")) {
-             HelloApplication.changeSecne("taskmanager");
+         for(User user : HelloApplication.userList){
+             IO.println(name + " " + password);
+
+             if(user.getPassword().equals(password) && user.getUsername().equals(name)){
+                  HelloApplication.changeSecne("taskmanager");
+                  return;
+              }
          }
+         Alert alert = new Alert(Alert.AlertType.ERROR);
+         alert.setTitle("Error");
+         alert.setContentText("Username and password mismatch");
+         alert.show();
+
+
     }
 
     @FXML
     void setRegisterLabelAction(MouseEvent event) {
-
+          HelloApplication.changeSecne("registration");
     }
 
 }
